@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 @Getter
 @Setter
-public class HttpResponse {
+public class HttpResponse  extends HttpMessage{
     HashMap<String ,String> statusCodeMapping = new HashMap<>();
     String statusCode;
     String statusCodeDescription;
