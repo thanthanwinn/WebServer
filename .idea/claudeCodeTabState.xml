@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="D:\projects\TTW\webserver" />
+              <option name="provider" value="codex" />
+              <option name="sessionId" value="01a2970d-ec2a-7270-b5b1-996b45cc0e26" />
+              <option name="cwd" value="D:\projects\TTW\webserver" />
+              <option name="model" value="gpt-6.2-astra" />
+              <option name="permissionMode" value="default" />
+              <option name="claudeSupplierId" value="__cli_login__" />
+              <option name="codexSupplierId" value="__codex_cli_login__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="89a3fe17-a311-4a3b-906d-d92f4f953413" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
