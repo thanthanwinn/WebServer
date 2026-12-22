@@ -7,7 +7,7 @@ import java.util.HashMap;
 @Getter
 @Setter
 public class HttpMessage {
-    String httpVersion;
+    String createHttpRequest;
     HashMap<String,String> headers = new HashMap<>();
     String body;
     public void addHeader(String type,String value){

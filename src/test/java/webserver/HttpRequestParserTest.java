@@ -17,7 +17,7 @@ public class HttpRequestParserTest {
         HttpRequest httpRequest = parser.parse(stringHttpRequest);
         assertEquals("GET", httpRequest.getHttpMethod());
         assertEquals("/", httpRequest.getUrl());
-        assertEquals("HTTP/1.1", httpRequest.getHttpVersion());
+        assertEquals("HTTP/1.1", httpRequest.getCreateHttpRequest());
     }
 
     @Test
@@ -28,7 +28,7 @@ public class HttpRequestParserTest {
         HttpRequest httpRequest = parser.parse(stringHttpRequest);
         assertEquals("POST", httpRequest.getHttpMethod());
         assertEquals("/hello", httpRequest.getUrl());
-        assertEquals("HTTP/1.1", httpRequest.getHttpVersion());
+        assertEquals("HTTP/1.1", httpRequest.getCreateHttpRequest());
     }
 
     @Test
@@ -43,7 +43,7 @@ public class HttpRequestParserTest {
         HttpRequest httpRequest = parser.parse(stringHttpRequest);
         assertEquals("POST", httpRequest.getHttpMethod());
         assertEquals("/hello", httpRequest.getUrl());
-        assertEquals("HTTP/1.1", httpRequest.getHttpVersion());
+        assertEquals("HTTP/1.1", httpRequest.getCreateHttpRequest());
         assertEquals("application/json", httpRequest.getValue("Content-Type"));
         assertEquals("Hello World", httpRequest.getBody());
     }

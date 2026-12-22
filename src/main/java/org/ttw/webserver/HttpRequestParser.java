@@ -40,7 +40,7 @@ public class HttpRequestParser {
         String httpUrl = status[1];
         String httpVersion = status[2];
         httpRequest.setUrl(httpUrl);
-        httpRequest.setHttpVersion(httpVersion);
+        httpRequest.setCreateHttpRequest(httpVersion);
         httpRequest.setHttpMethod(httpMethod);
         return httpRequest;
     }
