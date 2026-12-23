@@ -22,7 +22,7 @@ public class HttpRequestProcessorTest {
         handler.handleRequest(httpRequest,response);
 
         assertEquals("200",response.getStatusCode());
-        assertEquals("HTTP/1.1",response.getCreateHttpRequest());
+        assertEquals("HTTP/1.1",response.getHttpVersion());
         assertEquals("OK",response.getStatusCodeDescription());
         assertEquals("text/html",response.getValue("Content-Type"));
         assertTrue(response.getBody().contains("HelloWorld"));
@@ -37,7 +37,7 @@ public class HttpRequestProcessorTest {
         handler.handleRequest(httpRequest,response);
 
         assertEquals("200",response.getStatusCode());
-        assertEquals("HTTP/1.1",response.getCreateHttpRequest());
+        assertEquals("HTTP/1.1",response.getHttpVersion());
         assertEquals("OK",response.getStatusCodeDescription());
         assertEquals("style/css",response.getValue("Content-Type"));
         assertTrue(response.getBody().contains("color:green"));
@@ -52,7 +52,7 @@ public class HttpRequestProcessorTest {
        response = handler.handleRequest(httpRequest,response);
 
         assertEquals("500",response.getStatusCode());
-        assertEquals("HTTP/1.1",response.getCreateHttpRequest());
+        assertEquals("HTTP/1.1",response.getHttpVersion());
         assertEquals("Internal Server Error",response.getStatusCodeDescription());
 
     }
@@ -90,7 +90,7 @@ public class HttpRequestProcessorTest {
         HttpRequest httpRequest = new HttpRequest();
         httpRequest.setHttpMethod(httpMethod);
         httpRequest.setUrl(url);
-        httpRequest.setCreateHttpRequest("HTTP/1.1");
+        httpRequest.setHttpMethod("HTTP/1.1");
         return httpRequest;
     }
 }

@@ -4,11 +4,13 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+
 @Getter
 @Setter
 public class HttpMessage {
-    String createHttpRequest;
-    HashMap<String,String> headers = new HashMap<>();
+    String httpVersion;
+    HashMap<String,String> headers = new LinkedHashMap<>();
     String body;
     public void addHeader(String type,String value){
         this.headers.put(type,value);

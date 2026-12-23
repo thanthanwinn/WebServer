@@ -21,7 +21,7 @@ public class PostHandler implements RequestHandler {
 
         httpResponse.setStatusCode(OK);
         httpResponse.addHeader(CONTENT_TYPE,"text/html");
-        httpResponse.setCreateHttpRequest("HTTP/1.1");
+        httpResponse.setHttpVersion("HTTP/1.1");
     }
 
 }

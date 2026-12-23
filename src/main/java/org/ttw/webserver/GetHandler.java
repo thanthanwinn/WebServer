@@ -1,11 +1,17 @@
 package org.ttw.webserver;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 
+@Getter
+@Setter
 public class GetHandler implements RequestHandler{
+    String httpMethod;
 
     public static final String OK = "200";
     public static final String NOT_FOUND = "404";
@@ -32,7 +38,7 @@ public class GetHandler implements RequestHandler{
         Path path = resolvePath(url);
         try {
             response.setStatusCode(OK);
-            response.setCreateHttpRequest("HTTP/1.1");
+            response.setHttpVersion("HTTP/1.1");
             resolveContent(response, path);
             resolveContentType(response, path);
         } catch (IOException e) {
