@@ -12,7 +12,7 @@ public class HttpResponse  extends HttpMessage{
     String statusCode;
     String statusCodeDescription;
 
-    HttpResponse() {
+    public HttpResponse() {
         statusCodeMapping.put("200","OK");
         statusCodeMapping.put("201","Created");
         statusCodeMapping.put("400","Bad Request");

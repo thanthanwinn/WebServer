@@ -2,20 +2,24 @@ package webserver;
 
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.Test;
+import org.ttw.webserver.HandlerFactory;
 import org.ttw.webserver.HttpRequest;
-import org.ttw.webserver.HttpRequestHandler;
+import org.ttw.webserver.HttpRequestProcessor;
 import org.ttw.webserver.HttpResponse;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class HttpRequestHandlerTest {
+public class HttpRequestProcessorTest {
+    HandlerFactory factory = new HandlerFactory();
+
     @Test
     public void testHandleRequest() {
         HttpRequest httpRequest = createHttpRequest("GET","/");
 
-        HttpRequestHandler handler = new HttpRequestHandler();
-        HttpResponse response = handler.handle(httpRequest);
+        HttpRequestProcessor handler = new HttpRequestProcessor(factory);
+        HttpResponse response = new HttpResponse();
+        handler.handleRequest(httpRequest,response);
 
         assertEquals("200",response.getStatusCode());
         assertEquals("HTTP/1.1",response.getCreateHttpRequest());
@@ -28,8 +32,9 @@ public class HttpRequestHandlerTest {
     void testHandleCSS() {
         HttpRequest httpRequest = createHttpRequest("GET","/style.css");
 
-        HttpRequestHandler handler = new HttpRequestHandler();
-        HttpResponse response = handler.handle(httpRequest);
+        HttpRequestProcessor handler = new HttpRequestProcessor(factory);
+        HttpResponse response = new HttpResponse();
+        handler.handleRequest(httpRequest,response);
 
         assertEquals("200",response.getStatusCode());
         assertEquals("HTTP/1.1",response.getCreateHttpRequest());
@@ -42,8 +47,9 @@ public class HttpRequestHandlerTest {
     void testHandleNotFound() {
        HttpRequest httpRequest = createHttpRequest("GET","/helo.html");
 
-       HttpRequestHandler handler = new HttpRequestHandler();
-       HttpResponse response = handler.handle(httpRequest);
+       HttpRequestProcessor handler = new HttpRequestProcessor(factory);
+       HttpResponse response = new HttpResponse();
+       response = handler.handleRequest(httpRequest,response);
 
         assertEquals("500",response.getStatusCode());
         assertEquals("HTTP/1.1",response.getCreateHttpRequest());
@@ -51,14 +57,14 @@ public class HttpRequestHandlerTest {
 
     }
 
-
-
     @Test
     void testHandlePost() {
         HttpRequest httpRequest = createHttpRequest("POST","/HelloWorld");
 
-        HttpRequestHandler handler = new HttpRequestHandler();
-        HttpResponse response = handler.handle(httpRequest);
+        HttpRequestProcessor handler = new HttpRequestProcessor(factory);
+        HttpResponse response = new HttpResponse();
+         response = handler.handleRequest(httpRequest,response);
+
         String body = response.getBody();
         assertEquals("200",response.getStatusCode());
         assertEquals("text/html",response.getValue("Content-Type"));
@@ -69,12 +75,15 @@ public class HttpRequestHandlerTest {
     void testHandlePostAnother() {
         HttpRequest httpRequest = createHttpRequest("POST","/Another");
 
-        HttpRequestHandler handler = new HttpRequestHandler();
-        HttpResponse response = handler.handle(httpRequest);
+        HttpRequestProcessor handler = new HttpRequestProcessor(factory);
+        HttpResponse response = new HttpResponse();
+         response = handler.handleRequest(httpRequest,response);
+
         String body = response.getBody();
-        assertTrue(body.contains("Another"));
         assertEquals("200",response.getStatusCode());
         assertEquals("text/html",response.getValue("Content-Type"));
+        assertTrue(body.contains("Another"));
+
     }
 
     private static @NonNull HttpRequest createHttpRequest(String httpMethod,String url) {
@@ -84,6 +93,4 @@ public class HttpRequestHandlerTest {
         httpRequest.setCreateHttpRequest("HTTP/1.1");
         return httpRequest;
     }
-
-
 }
